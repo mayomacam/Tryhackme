@@ -1,0 +1,14 @@
+Meeting Notes - Monthly Planning
+
+- Download the new AI Chat app
+- Follow up with Sarah re: vendor contracts before EOD Friday
+- Cloud migration estimate still pending from IT, chase up Monday
+- Remember to update credentials on the dev server after maintenance window
+- Budget review pushed to next week, confirm with finance team
+- TODO: finish the internal audit doc before the 20th
+- Ask Jake about the new onboarding process changes
+
+Reminders:
+- Team standup moved to 10am Tuesdays
+- VPN access form needs to be submitted for the new interns
+- Check if the old project archive needs to be cleaned up

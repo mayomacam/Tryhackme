@@ -1,0 +1,13 @@
+12:hugetlb:/
+11:memory:/system.slice/python-webapp.service
+10:rdma:/
+9:cpu,cpuacct:/
+8:perf_event:/
+7:devices:/system.slice/python-webapp.service
+6:cpuset:/
+5:net_cls,net_prio:/
+4:freezer:/
+3:pids:/system.slice/python-webapp.service
+2:blkio:/
+1:name=systemd:/system.slice/python-webapp.service
+0::/system.slice/python-webapp.service

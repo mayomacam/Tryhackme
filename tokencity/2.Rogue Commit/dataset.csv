@@ -1,0 +1,9 @@
+source_id,source_name,owner,location,last_updated,notes
+SRC-001,Internal Customer Feedback Export,AI Research Division,\\fileserver\research\feedback_exports,2026-03-18,Sanitized customer feedback used for sentiment testing
+SRC-002,Public Model Evaluation Set,Research Team,https://huggingface.co/datasets/public-eval-suite,2026-02-07,Downloaded for baseline LLM scoring
+SRC-003,Finance Email Samples,Finance Operations,\\fileserver\finance\mail_exports,2026-03-22,Redacted invoice and payment request examples
+SRC-004,Support Chat Logs,Support Analytics,\\fileserver\support\chat_logs,2026-03-30,Used to test chatbot escalation behavior
+SRC-005,Vendor Contract Corpus,Legal Department,\\fileserver\legal\vendor_contracts,2026-01-15,Contract language classification dataset
+SRC-006,Archived Training Notes,AI Research Division,C:\Users\jmartin\Documents\old_research_notes,2026-04-02,Local copy pending cleanup
+SRC-007,Prototype Prompt Library,AI Research Division,\\fileserver\research\prompt_library,2026-04-04,Contains prompt templates for internal testing
+SRC-008,Incident Report Examples,Security Team,\\fileserver\security\ir_examples,2026-02-28,Used for summarization accuracy testing

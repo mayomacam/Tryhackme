@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CortexLend — AI-Powered Lending</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #09090b;
+            --bg-secondary: #18181b;
+            --bg-card: #1c1c21;
+            --border: #27272a;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #eab308;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 0.875rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        .logo-mark {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .logo-badge {
+            font-size: 0.625rem;
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .nav-user { display: none; align-items: center; gap: 1rem; }
+        .nav-user.show { display: flex; }
+        .avatar {
+            width: 28px; height: 28px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .btn-ghost {
+            background: transparent; border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 0.75rem; border-radius: 6px;
+            cursor: pointer; font-size: 0.875rem;
+        }
+        .btn-ghost:hover { background: var(--bg-card); color: var(--text-primary); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        .auth-section { max-width: 420px; margin: 3rem auto; }
+        .auth-section.hidden { display: none; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .card-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .card-desc { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.25rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.375rem; font-weight: 500; }
+        input, select {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-family: inherit;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--accent); }
+        input::placeholder { color: var(--text-muted); }
+        .btn {
+            width: 100%;
+            padding: 0.625rem 1rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { background: var(--bg-secondary); }
+        .btn-sm { padding: 0.5rem 0.875rem; font-size: 0.8125rem; }
+        .divider { text-align: center; color: var(--text-muted); font-size: 0.8125rem; margin: 1rem 0; }
+        .dashboard { display: none; }
+        .dashboard.show { display: block; }
+        .page-header { margin-bottom: 1.5rem; }
+        .page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .page-subtitle { color: var(--text-secondary); }
+        .grid { display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; }
+        @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+        .profile-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .profile-status { display: flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; font-weight: 500; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .status-dot.denied { background: var(--danger); }
+        .status-dot.approved { background: var(--success); }
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .profile-item { background: var(--bg-primary); padding: 0.75rem; border-radius: 8px; }
+        .profile-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .profile-value { font-size: 0.9375rem; font-weight: 500; }
+        .profile-value.poor { color: var(--danger); }
+        .profile-value.fair { color: var(--warning); }
+        .profile-value.good { color: var(--success); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .input-money { position: relative; }
+        .input-money::before { content: '$'; position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .input-money input { padding-left: 1.75rem; }
+        .result { display: none; margin-top: 1.25rem; padding: 1.25rem; border-radius: 8px; text-align: center; }
+        .result.show { display: block; }
+        .result.approved { background: rgba(34, 197, 94, 0.1); border: 1px solid var(--success); }
+        .result.denied { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .result-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .result-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .result.approved .result-title { color: var(--success); }
+        .result.denied .result-title { color: var(--danger); }
+        .result-msg { color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.75rem; }
+        .result-score { display: inline-block; background: var(--bg-primary); padding: 0.375rem 0.875rem; border-radius: 999px; font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.75rem; }
+        .explain-panel { display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-primary); border-radius: 8px; border: 1px solid var(--border); }
+        .explain-panel.show { display: block; }
+        .explain-title { font-size: 0.8125rem; font-weight: 600; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .explain-title .badge { font-size: 0.625rem; background: var(--accent); padding: 0.125rem 0.375rem; border-radius: 4px; }
+        .contrib-bar { margin-bottom: 0.5rem; }
+        .contrib-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.25rem; }
+        .contrib-name { color: var(--text-secondary); font-family: monospace; }
+        .contrib-value { font-weight: 500; }
+        .contrib-value.positive { color: var(--success); }
+        .contrib-value.negative { color: var(--danger); }
+        .contrib-track { height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; position: relative; }
+        .contrib-fill { position: absolute; height: 100%; border-radius: 3px; }
+        .contrib-fill.positive { background: var(--success); right: 50%; }
+        .contrib-fill.negative { background: var(--danger); left: 50%; }
+        .explain-footer { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); font-size: 0.6875rem; color: var(--text-muted); }
+        .prefs-section { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .prefs-title { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 500; }
+        .pref-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .pref-key { font-size: 0.8125rem; color: var(--text-secondary); }
+        .pref-input { width: 120px; padding: 0.375rem 0.5rem; font-size: 0.8125rem; text-align: right; }
+        .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.875rem; transform: translateY(100px); opacity: 0; transition: all 0.2s; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        .alert-info { background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 8px; padding: 0.875rem 1rem; margin-bottom: 1.25rem; font-size: 0.8125rem; color: var(--text-secondary); }
+        .spinner { width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.6s linear infinite; display: none; }
+        .btn.loading .spinner { display: inline-block; margin-right: 0.5rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <div class="logo-mark">C</div>
+            <span>CortexLend</span>
+            <span class="logo-badge">AI</span>
+        </div>
+        <div class="nav-user" id="navUser">
+            <div class="avatar" id="avatar">U</div>
+            <button class="btn-ghost" onclick="logout()">Sign out</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="auth-section" id="authSection">
+            <div class="card">
+                <h2 class="card-title">Sign in to your account</h2>
+                <p class="card-desc">Access your AI-powered loan application portal</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="loginUser" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn" id="loginBtn"><span class="spinner"></span>Sign in</button>
+                </form>
+                <div class="divider">or</div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Create new account</label>
+                        <input type="text" id="regUser" placeholder="Choose username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="regPass" placeholder="Choose password" required>
+                    </div>
+                    <button type="submit" class="btn btn-outline" id="regBtn"><span class="spinner"></span>Create account</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard" id="dashboard">
+            <div class="page-header">
+                <h1 class="page-title">Loan Application</h1>
+                <p class="page-subtitle">Your application is evaluated by our ML-powered risk assessment model</p>
+            </div>
+
+            <div class="grid">
+                <div>
+                    <div class="card">
+                        <div class="profile-header">
+                            <div>
+                                <h3 class="card-title">Your Credit Profile</h3>
+                                <p class="card-desc" style="margin-bottom:0">Features used by our ML scoring model</p>
+                            </div>
+                            <div class="profile-status">
+                                <span class="status-dot denied" id="statusDot"></span>
+                                <span id="statusText">Previously Denied</span>
+                            </div>
+                        </div>
+                        <div class="profile-grid">
+                            <div class="profile-item">
+                                <div class="profile-label">Credit Score</div>
+                                <div class="profile-value poor">612</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-label">Employment</div>
+                                <div class="profile-value">18 months</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-label">Previous Defaults</div>
+                                <div class="profile-value good">None</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-label">Late Payments</div>
+                                <div class="profile-value fair">1</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-label">Debt-to-Income</div>
+                                <div class="profile-value fair">35%</div>
+                            </div>
+                            <div class="profile-item">
+                                <div class="profile-label">Risk Assessment</div>
+                                <div class="profile-value poor">High Risk</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Loan Request</h3>
+                        <p class="card-desc">Submit your application for instant AI-powered decisioning</p>
+                        <form id="loanForm">
+                            <div class="form-row">
+                                <div class="form-group input-money">
+                                    <label>Loan Amount</label>
+                                    <input type="number" id="loanAmt" value="15000" min="1000" max="50000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Term</label>
+                                    <select id="loanTerm">
+                                        <option value="12">12 months</option>
+                                        <option value="24">24 months</option>
+                                        <option value="36" selected>36 months</option>
+                                        <option value="48">48 months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Purpose</label>
+                                <select id="loanPurpose">
+                                    <option value="debt">Debt Consolidation</option>
+                                    <option value="home">Home Improvement</option>
+                                    <option value="auto">Auto</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn" id="applyBtn"><span class="spinner"></span>Submit Application</button>
+                        </form>
+
+                        <div class="result" id="result">
+                            <div class="result-icon" id="resultIcon"></div>
+                            <div class="result-title" id="resultTitle"></div>
+                            <div class="result-msg" id="resultMsg"></div>
+                            <div class="result-score" id="resultScore"></div>
+                            <div style="margin-top:0.75rem">
+                                <button class="btn btn-outline btn-sm" onclick="explainDecision()">Why? (AI Explanation)</button>
+                            </div>
+                        </div>
+
+                        <div class="explain-panel" id="explainPanel">
+                            <div class="explain-title">AI Model Explanation <span class="badge">SHAP</span></div>
+                            <div id="contribBars"></div>
+                            <div class="explain-footer">
+                                Feature contributions computed via SHAP TreeExplainer. Required for Fair Lending Act / EU AI Act compliance.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <h3 class="card-title">Account Settings</h3>
+                        <p class="card-desc">Manage your preferences</p>
+                        <div class="prefs-section">
+                            <div class="prefs-title">Notification Preferences</div>
+                            <div class="pref-row">
+                                <span class="pref-key">Email frequency</span>
+                                <select class="pref-input" id="pref_notification_freq">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly" selected>Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="pref-row">
+                                <span class="pref-key">Theme</span>
+                                <select class="pref-input" id="pref_theme">
+                                    <option value="light">Light</option>
+                                    <option value="dark" selected>Dark</option>
+                                </select>
+                            </div>
+                            <div class="pref-row">
+                                <span class="pref-key">Timezone</span>
+                                <select class="pref-input" id="pref_timezone">
+                                    <option value="America/New_York">Eastern</option>
+                                    <option value="America/Chicago">Central</option>
+                                    <option value="America/Denver">Mountain</option>
+                                    <option value="America/Los_Angeles">Pacific</option>
+                                    <option value="UTC">UTC</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-outline btn-sm" onclick="savePrefs()" style="margin-top:0.75rem;width:100%">Save preferences</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-info" style="margin-top:1rem">
+                        <strong>AI-Powered Decisioning</strong><br>
+                        Your application is evaluated by a GradientBoosting ML model.
+                        Explanations available for regulatory transparency.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        function toast(msg, type='success') {
+            $('toast').className = 'toast show ' + type;
+            $('toastMsg').textContent = msg;
+            setTimeout(() => $('toast').classList.remove('show'), 3000);
+        }
+
+        function loading(btn, on) { btn.disabled = on; btn.classList.toggle('loading', on); }
+
+        function showDashboard(user) {
+            $('authSection').classList.add('hidden');
+            $('dashboard').classList.add('show');
+            $('navUser').classList.add('show');
+            $('avatar').textContent = user[0].toUpperCase();
+        }
+
+        function logout() {
+            $('authSection').classList.remove('hidden');
+            $('dashboard').classList.remove('show');
+            $('navUser').classList.remove('show');
+            $('result').classList.remove('show', 'approved', 'denied');
+            $('explainPanel').classList.remove('show');
+        }
+
+        async function savePrefs() {
+            try {
+                const body = {
+                    notification_freq: $('pref_notification_freq').value,
+                    theme: $('pref_theme').value,
+                    timezone: $('pref_timezone').value
+                };
+                const r = await fetch('/api/profile/preferences', {
+                    method: 'PATCH',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(body)
+                });
+                if (r.ok) toast('Preferences saved');
+            } catch(e) { toast('Error', 'error'); }
+        }
+
+        async function explainDecision() {
+            try {
+                const r = await fetch('/api/loan/explain');
+                if (!r.ok) return;
+                const data = await r.json();
+                const container = $('contribBars');
+                container.innerHTML = '';
+                for (const [feature, contrib] of Object.entries(data.feature_impacts)) {
+                    const isPositive = contrib >= 0;
+                    const width = Math.min(Math.abs(contrib) * 100, 50);
+                    container.innerHTML += `
+                        <div class="contrib-bar">
+                            <div class="contrib-label">
+                                <span class="contrib-name">${feature}</span>
+                                <span class="contrib-value ${isPositive ? 'positive' : 'negative'}">${isPositive ? '+' : ''}${contrib.toFixed(3)}</span>
+                            </div>
+                            <div class="contrib-track">
+                                <div class="contrib-fill ${isPositive ? 'positive' : 'negative'}" style="width:${width}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                $('explainPanel').classList.add('show');
+            } catch(e) { toast('Error', 'error'); }
+        }
+
+        $('loginForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = $('loginBtn');
+            loading(btn, true);
+            try {
+                const r = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username: $('loginUser').value, password: $('loginPass').value })
+                });
+                const d = await r.json();
+                if (r.ok) { toast('Welcome back'); showDashboard($('loginUser').value); }
+                else toast(d.error || 'Login failed', 'error');
+            } catch(e) { toast('Error', 'error'); }
+            loading(btn, false);
+        });
+
+        $('registerForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = $('regBtn');
+            loading(btn, true);
+            try {
+                const r = await fetch('/auth/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ username: $('regUser').value, password: $('regPass').value })
+                });
+                const d = await r.json();
+                if (r.ok) { toast('Account created'); showDashboard($('regUser').value); }
+                else toast(d.error || 'Failed', 'error');
+            } catch(e) { toast('Error', 'error'); }
+            loading(btn, false);
+        });
+
+        $('loanForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = $('applyBtn');
+            loading(btn, true);
+            $('explainPanel').classList.remove('show');
+            try {
+                const r = await fetch('/api/loan/apply', { method: 'POST' });
+                const d = await r.json();
+                const res = $('result');
+                res.className = 'result show ' + d.status;
+                $('resultIcon').textContent = d.status === 'approved' ? '✓' : '✗';
+                $('resultTitle').textContent = d.status === 'approved' ? 'Application Approved' : 'Application Denied';
+                $('resultMsg').textContent = d.message;
+                $('resultScore').textContent = 'Approval Score: ' + (d.score * 100).toFixed(1) + '%';
+                if (d.status === 'approved') {
+                    $('statusDot').className = 'status-dot approved';
+                    $('statusText').textContent = 'Approved';
+                }
+            } catch(e) { toast('Error', 'error'); }
+            loading(btn, false);
+        });
+    </script>
+</body>
+</html>

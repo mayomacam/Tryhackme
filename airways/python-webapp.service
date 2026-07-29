@@ -1,0 +1,12 @@
+[Unit]
+Description=Airplane WebApp
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 app.py
+WorkingDirectory=/home/hudson/app/
+Restart=always
+User=hudson
+
+[Install]
+WantedBy=multi-user.target

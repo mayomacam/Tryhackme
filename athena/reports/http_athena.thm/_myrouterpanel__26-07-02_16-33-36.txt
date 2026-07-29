@@ -1,0 +1,19 @@
+# Dirsearch started Thu Jul  2 16:33:41 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://athena.thm/myrouterpanel/ -e 1.png 2.png 3.jpeg 4.png 5.png 6.png 7.png msg_for_administrator.txt note.md reports
+
+403   275B   http://athena.thm/myrouterpanel/.ht_wsr.txt
+403   275B   http://athena.thm/myrouterpanel/.htaccess.bak1
+403   275B   http://athena.thm/myrouterpanel/.htaccess.sample
+403   275B   http://athena.thm/myrouterpanel/.htaccess.save
+403   275B   http://athena.thm/myrouterpanel/.htaccess.orig
+403   275B   http://athena.thm/myrouterpanel/.htaccess_orig
+403   275B   http://athena.thm/myrouterpanel/.htaccess_extra
+403   275B   http://athena.thm/myrouterpanel/.htaccess_sc
+403   275B   http://athena.thm/myrouterpanel/.htaccessBAK
+403   275B   http://athena.thm/myrouterpanel/.htaccessOLD
+403   275B   http://athena.thm/myrouterpanel/.htaccessOLD2
+403   275B   http://athena.thm/myrouterpanel/.htm
+403   275B   http://athena.thm/myrouterpanel/.html
+403   275B   http://athena.thm/myrouterpanel/.htpasswd_test
+403   275B   http://athena.thm/myrouterpanel/.httr-oauth
+403   275B   http://athena.thm/myrouterpanel/.htpasswds
+403   275B   http://athena.thm/myrouterpanel/.php

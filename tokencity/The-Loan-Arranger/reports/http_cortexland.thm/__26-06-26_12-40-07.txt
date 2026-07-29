@@ -1,0 +1,49 @@
+# Dirsearch started Fri Jun 26 12:40:17 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://cortexland.thm/ -e 1.png 2.png note.md sqli.request
+
+200     1KB  http://cortexland.thm/.git/
+200   163B   http://cortexland.thm/.git/branches/
+200    35B   http://cortexland.thm/.git/COMMIT_EDITMSG
+200   148B   http://cortexland.thm/.git/config
+404   564B   http://cortexland.thm/.git/FETCH_HEAD
+200    73B   http://cortexland.thm/.git/description
+200    23B   http://cortexland.thm/.git/HEAD
+404   564B   http://cortexland.thm/.git/head
+404   564B   http://cortexland.thm/.git/hooks/applypatch-msg
+200     2KB  http://cortexland.thm/.git/hooks/
+404   564B   http://cortexland.thm/.git/hooks/post-update
+404   564B   http://cortexland.thm/.git/hooks/commit-msg
+404   564B   http://cortexland.thm/.git/hooks/pre-commit
+404   564B   http://cortexland.thm/.git/hooks/pre-rebase
+404   564B   http://cortexland.thm/.git/hooks/pre-applypatch
+404   564B   http://cortexland.thm/.git/hooks/pre-push
+404   564B   http://cortexland.thm/.git/hooks/update
+404   564B   http://cortexland.thm/.git/hooks/prepare-commit-msg
+404   564B   http://cortexland.thm/.git/hooks/pre-receive
+404   564B   http://cortexland.thm/.git/info/attributes
+200   240B   http://cortexland.thm/.git/info/exclude
+200   374B   http://cortexland.thm/.git/logs/
+200   419B   http://cortexland.thm/.git/index
+200   267B   http://cortexland.thm/.git/info/
+404   564B   http://cortexland.thm/.git/logs/head
+404   564B   http://cortexland.thm/.git/info/refs
+200   186B   http://cortexland.thm/.git/logs/HEAD
+301   178B   http://cortexland.thm/.git/logs/refs/heads    -> REDIRECTS TO: http://cortexland.thm/.git/logs/refs/heads/
+301   178B   http://cortexland.thm/.git/logs/refs    -> REDIRECTS TO: http://cortexland.thm/.git/logs/refs/
+200   186B   http://cortexland.thm/.git/logs/refs/heads/master
+404   564B   http://cortexland.thm/.git/logs/refs/remotes/origin/HEAD
+404   564B   http://cortexland.thm/.git/logs/refs/remotes/origin
+404   564B   http://cortexland.thm/.git/logs/refs/remotes
+404   564B   http://cortexland.thm/.git/logs/refs/remotes/origin/master
+200     1KB  http://cortexland.thm/.git/objects/
+404   564B   http://cortexland.thm/.git/objects/info/packs
+404   564B   http://cortexland.thm/.git/packed-refs
+200   376B   http://cortexland.thm/.git/refs/
+301   178B   http://cortexland.thm/.git/refs/heads    -> REDIRECTS TO: http://cortexland.thm/.git/refs/heads/
+404   564B   http://cortexland.thm/.git/refs/remotes
+200    41B   http://cortexland.thm/.git/refs/heads/master
+404   564B   http://cortexland.thm/.git/refs/remotes/origin
+404   564B   http://cortexland.thm/.git/refs/remotes/origin/HEAD
+301   178B   http://cortexland.thm/.git/refs/tags    -> REDIRECTS TO: http://cortexland.thm/.git/refs/tags/
+404   564B   http://cortexland.thm/.git/refs/remotes/origin/master
+401    30B   http://cortexland.thm/api/profile
+405   153B   http://cortexland.thm/auth/login

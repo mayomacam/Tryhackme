@@ -1,0 +1,13 @@
+POST /auth/login HTTP/1.1
+Host: cortexland.thm
+Content-Length: 35
+Accept-Language: en-GB,en;q=0.9
+User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36
+Content-Type: application/json
+Accept: */*
+Origin: http://cortexland.thm
+Referer: http://cortexland.thm/
+Accept-Encoding: gzip, deflate, br
+Connection: keep-alive
+
+{"username":"123","password":"123"}

@@ -1,0 +1,28 @@
+VPN ACCESS
+================
+
+User: jmartin_dev
+Department: AI Research Division
+VPN Portal: REDACTED
+Profile: research-vpn-standard
+
+Username:
+jmartin_dev
+
+Temporary Password:
+Spring2026!Reset
+
+MFA Backup Code:
+481920
+
+Notes:
+- Temporary password must be changed after first login.
+- Research VPN gives access to the internal file server.
+- Do not store this file on the desktop.
+- Remove after onboarding is complete.
+
+Internal File Server:
+\\fileserver\research
+
+Old VPN Profile:
+legacy-ai-vpn
