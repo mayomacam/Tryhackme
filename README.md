@@ -1,2 +1,2 @@
 # Tryhackme
-#### challange folder contain weekly challenges..
+#### challange folder contain all kinds of tryhackme labs

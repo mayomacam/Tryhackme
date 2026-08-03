@@ -1,0 +1,6 @@
+# Dirsearch started Mon Aug  3 11:10:25 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://10.48.182.222 -e 1.png 2.png 3.png readme.md reports
+
+302    23B   http://10.48.182.222/logout/    -> REDIRECTS TO: /
+302    23B   http://10.48.182.222/logout    -> REDIRECTS TO: /
+403     2KB  http://10.48.182.222/staff/
+403     2KB  http://10.48.182.222/staff
