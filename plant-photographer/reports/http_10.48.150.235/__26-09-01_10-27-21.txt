@@ -1,0 +1,5 @@
+# Dirsearch started Tue Sep  1 10:27:40 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://10.48.150.235/ -e 1.png 2.png 3.png 4.png 5.png readme.md
+
+200    48B   http://10.48.150.235/admin
+200     2KB  http://10.48.150.235/console
+200    20B   http://10.48.150.235/download

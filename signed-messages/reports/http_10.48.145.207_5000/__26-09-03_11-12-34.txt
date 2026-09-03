@@ -1,0 +1,9 @@
+# Dirsearch started Thu Sep  3 11:13:09 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://10.48.145.207:5000/ -e 10.png 11.png 12.png 13.png 1.png 2.png 3.png 4.png 5.png 6.png 7.png 8.png 9.png readme.md test
+
+200    15KB  http://10.48.145.207:5000/about
+302   218B   http://10.48.145.207:5000/dashboard    -> REDIRECTS TO: http://10.48.145.207:5000/login
+200    11KB  http://10.48.145.207:5000/debug
+200    11KB  http://10.48.145.207:5000/login
+302   208B   http://10.48.145.207:5000/logout    -> REDIRECTS TO: http://10.48.145.207:5000/
+200    13KB  http://10.48.145.207:5000/messages
+200    12KB  http://10.48.145.207:5000/register
