@@ -158,5 +158,70 @@ While using `strace` i was able to see what binary trying to do,
 we need wireshark to capture network data.
 
 ## wireshark
-THM{Welcom3_to_th3_eastmass_pwnland}
+![11](11.png)
 
+need a server on port 80, and we get connection request in wireshark.
+![10](10.png)
+
+```
+$sudo nc -nlvp 80
+Listening on 0.0.0.0 80
+Connection received on 127.0.0.1 39148
+GET /7ln6Z1X9EF HTTP/1.1
+Host: localhost
+Connection: close
+```
+
+## /7ln6Z1X9EF
+![12](12.png)
+
+got flag2. And server files,
+
+
+## 4.2.0-R1-1337-server - port 9004
+This is a server binary with with library files.
+![13](13.png)
+
+this is port 9004 service.
+and using ghidra decompile it,
+```
+undefined8 update(void)
+
+{
+  uint uVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  
+  puts("idx:");
+  uVar1 = read_opt();
+  if ((uVar1 < 0xf9) && (*(long *)(chunks + (ulong)uVar1 * 8) != 0)) {
+    puts("offset:");
+    uVar2 = read_opt();
+    if ((ulong)uVar2 < *(ulong *)(sizes + (ulong)uVar1 * 8)) {
+      puts("data:");
+      read(0,(void *)((ulong)uVar2 + *(long *)(chunks + (ulong)uVar1 * 8)),
+           *(long *)(sizes + (ulong)uVar1 * 8) - (ulong)uVar2);
+      uVar3 = 0;
+    }
+    else {
+      puts("Offset too large!");
+      uVar3 = 1;
+    }
+  }
+  else {
+    puts("Invalid idx");
+    uVar3 = 0xffffffff;
+  }
+  return uVar3;
+}
+```
+
+This update() function is a classic heap-chunk update primitive. The important part is that the program lets you choose an offset and then writes from that offset to the end of the recorded chunk size. It's more like kernal so similar buffer-overflow attack.
+
+
+
+
+
+
+THM{Welcom3_to_th3_eastmass_pwnland}
+THM{byp4ss_and_pack_is_pwn_you_n33d}
