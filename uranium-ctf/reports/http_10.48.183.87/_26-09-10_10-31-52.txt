@@ -1,0 +1,26 @@
+# Dirsearch started Thu Sep 10 10:32:14 2026 as: /usr/lib/python3/dist-packages/dirsearch/dirsearch.py -u http://10.48.183.87 -e 1.png 2.png readme.md
+
+403   277B   http://10.48.183.87/.ht_wsr.txt
+403   277B   http://10.48.183.87/.htaccess.bak1
+403   277B   http://10.48.183.87/.htaccess.sample
+403   277B   http://10.48.183.87/.htaccess.save
+403   277B   http://10.48.183.87/.htaccess.orig
+403   277B   http://10.48.183.87/.htaccess_extra
+403   277B   http://10.48.183.87/.htaccess_sc
+403   277B   http://10.48.183.87/.htaccessOLD2
+403   277B   http://10.48.183.87/.htaccess_orig
+403   277B   http://10.48.183.87/.htaccessOLD
+403   277B   http://10.48.183.87/.htaccessBAK
+403   277B   http://10.48.183.87/.html
+403   277B   http://10.48.183.87/.htm
+403   277B   http://10.48.183.87/.htpasswd_test
+403   277B   http://10.48.183.87/.httr-oauth
+403   277B   http://10.48.183.87/.htpasswds
+200   476B   http://10.48.183.87/assets/
+301   313B   http://10.48.183.87/assets    -> REDIRECTS TO: http://10.48.183.87/assets/
+200   516B   http://10.48.183.87/images/
+301   313B   http://10.48.183.87/images    -> REDIRECTS TO: http://10.48.183.87/images/
+200     6KB  http://10.48.183.87/LICENSE.txt
+200   500B   http://10.48.183.87/README.txt
+403   277B   http://10.48.183.87/server-status/
+403   277B   http://10.48.183.87/server-status
