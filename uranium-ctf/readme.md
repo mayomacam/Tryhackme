@@ -109,7 +109,7 @@ while also check x link and found something interesting,
 Everyone can send me application files (filename: "application") from my mail account. I open and review all applications one by one in the terminal.
 ```
 
-this is why my all try to send mail failed, so i try again, while also keep in mind this is fishing mail.
+this is why my all try to send mail failed, so i try again, while also keep in mind this is phishing mail.
 and was able to send mail.
 ![11](11.png)
 
