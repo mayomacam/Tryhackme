@@ -1,0 +1,27 @@
+```
+$ ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+$ aws iam list-roles --query "Roles[?starts_with(RoleName,'PowerPlant')].RoleName" --output table
+
+--------------------------------------
+|              ListRoles             |
++------------------------------------+
+|  [REDACTED]                        |
+|  [REDACTED]                        |
+|  [REDACTED]                        |
++------------------------------------+
+
+# Replace the redacted part with the found role name
+$ aws iam get-role --role-name [REDACTED]
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "[REDACTED]",
+        "RoleId": "AROA3CMCCQ3FYHLKFBDRY",
+        "Arn": "arn:aws:iam::761018877643:role/[REDACTED]",
+[...]
+```
+
+---
+
+

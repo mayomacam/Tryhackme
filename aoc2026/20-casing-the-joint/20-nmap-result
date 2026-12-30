@@ -1,0 +1,326 @@
+┌─[mayomacam@parrot]─[~]
+└──╼ $nmap -p- -A -v 10.49.180.42
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:24 IST
+NSE: Loaded 157 scripts for scanning.
+NSE: Script Pre-scanning.
+Initiating NSE at 12:24
+Completed NSE at 12:24, 0.00s elapsed
+Initiating NSE at 12:24
+Completed NSE at 12:24, 0.00s elapsed
+Initiating NSE at 12:24
+Completed NSE at 12:24, 0.00s elapsed
+Initiating Ping Scan at 12:24
+Scanning 10.49.180.42 [2 ports]
+Completed Ping Scan at 12:24, 0.04s elapsed (1 total hosts)
+Initiating Parallel DNS resolution of 1 host. at 12:24
+Completed Parallel DNS resolution of 1 host. at 12:24, 2.02s elapsed
+Initiating Connect Scan at 12:24
+Scanning 10.49.180.42 [65535 ports]
+Discovered open port 80/tcp on 10.49.180.42
+Discovered open port 8080/tcp on 10.49.180.42
+Discovered open port 22/tcp on 10.49.180.42
+Discovered open port 3000/tcp on 10.49.180.42
+Completed Connect Scan at 12:24, 18.75s elapsed (65535 total ports)
+Initiating Service scan at 12:24
+Scanning 4 services on 10.49.180.42
+Completed Service scan at 12:26, 100.10s elapsed (4 services on 1 host)
+NSE: Script scanning 10.49.180.42.
+Initiating NSE at 12:26
+Completed NSE at 12:26, 2.86s elapsed
+Initiating NSE at 12:26
+Completed NSE at 12:26, 1.13s elapsed
+Initiating NSE at 12:26
+Completed NSE at 12:26, 0.00s elapsed
+Nmap scan report for 10.49.180.42
+Host is up (0.040s latency).
+Not shown: 65530 closed tcp ports (conn-refused)
+PORT     STATE    SERVICE      VERSION
+22/tcp   open     ssh          OpenSSH 9.6p1 Ubuntu 3ubuntu13.18 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 39:bc:9e:a7:47:7a:ae:28:ee:ba:d4:20:75:fd:f6:2a (ECDSA)
+|_  256 1f:31:a1:64:d3:94:25:f4:1a:29:bd:be:b0:3a:91:d0 (ED25519)
+80/tcp   open     http         nginx 1.24.0 (Ubuntu)
+|_http-server-header: nginx/1.24.0 (Ubuntu)
+|_http-title: Wareville Power Grid \xE2\x80\x94 Operations Dashboard
+| http-methods: 
+|_  Supported Methods: GET HEAD
+1225/tcp filtered slinkysearch
+3000/tcp open     ppp?
+| fingerprint-strings: 
+|   NULL: 
+|     +--------------------------------------------------+
+|     Techo-Relay v3.1 |
+|     +--------------------------------------------------+
+|     Crew-only comms daemon. If you are reading |
+|     this, you are either one of us or you are |
+|     very much not supposed to be here. |
+|     Credentials dumped from comms relay: |
+|     FLAG: THM{b4nd1t_c0mms_l3ak3d} |
+|_    +--------------------------------------------------+
+8080/tcp open     http-proxy   GridManager/1.6.1 
+| http-methods: 
+|_  Supported Methods: GET
+|_http-open-proxy: Proxy might be redirecting requests
+|_http-title: GridManager 1.6.1
+| fingerprint-strings: 
+|   GetRequest: 
+|     HTTP/1.0 200 OK
+|     Server: GridManager/1.6.1 
+|     Date: Wed, 30 Dec 2026 06:54:45 GMT
+|     Content-Type: text/html; charset=utf-8
+|     Content-Length: 339
+|     <!DOCTYPE html>
+|     <html>
+|     <head><title>GridManager 1.6.1</title></head>
+|     <body style="background:#1a1a2e;color:#fff;font-family:monospace;text-align:center;padding:60px;">
+|     <h1>&#9889; GridManager 1.6.1</h1>
+|     <p>Wareville Power Grid management console.</p>
+|     <p>Please contact your grid operator to schedule maintenance.</p>
+|     </body>
+|     </html>
+|   HTTPOptions: 
+|     HTTP/1.0 501 Unsupported method ('OPTIONS')
+|     Server: GridManager/1.6.1 
+|     Date: Wed, 30 Dec 2026 06:54:45 GMT
+|     Connection: close
+|     Content-Type: text/html;charset=utf-8
+|     Content-Length: 360
+|     <!DOCTYPE HTML>
+|     <html lang="en">
+|     <head>
+|     <meta charset="utf-8">
+|     <title>Error response</title>
+|     </head>
+|     <body>
+|     <h1>Error response</h1>
+|     <p>Error code: 501</p>
+|     <p>Message: Unsupported method ('OPTIONS').</p>
+|     <p>Error code explanation: 501 - Server does not support this operation.</p>
+|     </body>
+|     </html>
+|   RTSPRequest: 
+|     <!DOCTYPE HTML>
+|     <html lang="en">
+|     <head>
+|     <meta charset="utf-8">
+|     <title>Error response</title>
+|     </head>
+|     <body>
+|     <h1>Error response</h1>
+|     <p>Error code: 400</p>
+|     <p>Message: Bad request version ('RTSP/1.0').</p>
+|     <p>Error code explanation: 400 - Bad request syntax or unsupported method.</p>
+|     </body>
+|_    </html>
+|_http-server-header: GridManager/1.6.1 
+2 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port3000-TCP:V=7.95%I=7%D=12/30%Time=6B34AAAF%P=x86_64-pc-linux-gnu%r(N
+SF:ULL,247,"\+--------------------------------------------------\+\n\|\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Techo-R
+SF:elay\x20v3\.1\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\|\n\+--------------------------------------------------\+\n\
+SF:|\x20\x20Crew-only\x20comms\x20daemon\.\x20\x20If\x20you\x20are\x20read
+SF:ing\x20\x20\x20\x20\x20\|\n\|\x20\x20this,\x20you\x20are\x20either\x20o
+SF:ne\x20of\x20us\x20or\x20you\x20are\x20\x20\x20\x20\x20\x20\x20\|\n\|\x2
+SF:0\x20very\x20much\x20not\x20supposed\x20to\x20be\x20here\.\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20Credentials\x20dumped
+SF:\x20from\x20comms\x20relay:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\|\n\|\x20\x20FLAG:\x20THM{b4nd1t_c0mms_l3ak3d}\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\+--------------------
+SF:------------------------------\+\n");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port8080-TCP:V=7.95%I=7%D=12/30%Time=6B34AAB5%P=x86_64-pc-linux-gnu%r(G
+SF:etRequest,1E4,"HTTP/1\.0\x20200\x20OK\r\nServer:\x20GridManager/1\.6\.1
+SF:\x20\r\nDate:\x20Wed,\x2030\x20Dec\x202026\x2006:54:45\x20GMT\r\nConten
+SF:t-Type:\x20text/html;\x20charset=utf-8\r\nContent-Length:\x20339\r\n\r\
+SF:n<!DOCTYPE\x20html>\n<html>\n<head><title>GridManager\x201\.6\.1</title
+SF:></head>\n<body\x20style=\"background:#1a1a2e;color:#fff;font-family:mo
+SF:nospace;text-align:center;padding:60px;\">\n\x20\x20<h1>&#9889;\x20Grid
+SF:Manager\x201\.6\.1</h1>\n\x20\x20<p>Wareville\x20Power\x20Grid\x20manag
+SF:ement\x20console\.</p>\n\x20\x20<p>Please\x20contact\x20your\x20grid\x2
+SF:0operator\x20to\x20schedule\x20maintenance\.</p>\n</body>\n</html>\n")%
+SF:r(HTTPOptions,227,"HTTP/1\.0\x20501\x20Unsupported\x20method\x20\('OPTI
+SF:ONS'\)\r\nServer:\x20GridManager/1\.6\.1\x20\r\nDate:\x20Wed,\x2030\x20
+SF:Dec\x202026\x2006:54:45\x20GMT\r\nConnection:\x20close\r\nContent-Type:
+SF:\x20text/html;charset=utf-8\r\nContent-Length:\x20360\r\n\r\n<!DOCTYPE\
+SF:x20HTML>\n<html\x20lang=\"en\">\n\x20\x20\x20\x20<head>\n\x20\x20\x20\x
+SF:20\x20\x20\x20\x20<meta\x20charset=\"utf-8\">\n\x20\x20\x20\x20\x20\x20
+SF:\x20\x20<title>Error\x20response</title>\n\x20\x20\x20\x20</head>\n\x20
+SF:\x20\x20\x20<body>\n\x20\x20\x20\x20\x20\x20\x20\x20<h1>Error\x20respon
+SF:se</h1>\n\x20\x20\x20\x20\x20\x20\x20\x20<p>Error\x20code:\x20501</p>\n
+SF:\x20\x20\x20\x20\x20\x20\x20\x20<p>Message:\x20Unsupported\x20method\x2
+SF:0\('OPTIONS'\)\.</p>\n\x20\x20\x20\x20\x20\x20\x20\x20<p>Error\x20code\
+SF:x20explanation:\x20501\x20-\x20Server\x20does\x20not\x20support\x20this
+SF:\x20operation\.</p>\n\x20\x20\x20\x20</body>\n</html>\n")%r(RTSPRequest
+SF:,16C,"<!DOCTYPE\x20HTML>\n<html\x20lang=\"en\">\n\x20\x20\x20\x20<head>
+SF:\n\x20\x20\x20\x20\x20\x20\x20\x20<meta\x20charset=\"utf-8\">\n\x20\x20
+SF:\x20\x20\x20\x20\x20\x20<title>Error\x20response</title>\n\x20\x20\x20\
+SF:x20</head>\n\x20\x20\x20\x20<body>\n\x20\x20\x20\x20\x20\x20\x20\x20<h1
+SF:>Error\x20response</h1>\n\x20\x20\x20\x20\x20\x20\x20\x20<p>Error\x20co
+SF:de:\x20400</p>\n\x20\x20\x20\x20\x20\x20\x20\x20<p>Message:\x20Bad\x20r
+SF:equest\x20version\x20\('RTSP/1\.0'\)\.</p>\n\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20<p>Error\x20code\x20explanation:\x20400\x20-\x20Bad\x20request\x20
+SF:syntax\x20or\x20unsupported\x20method\.</p>\n\x20\x20\x20\x20</body>\n<
+SF:/html>\n");
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+NSE: Script Post-scanning.
+Initiating NSE at 12:26
+Completed NSE at 12:26, 0.00s elapsed
+Initiating NSE at 12:26
+Completed NSE at 12:26, 0.00s elapsed
+Initiating NSE at 12:26
+Completed NSE at 12:26, 0.00s elapsed
+Read data files from: /usr/bin/../share/nmap
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 125.14 seconds
+┌─[✗]─[mayomacam@parrot]─[~]
+└──╼ $sudo nmap -sUVC -p 40311 10.49.180.42
+[sudo] password for mayomacam: 
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:28 IST
+Nmap scan report for 10.49.180.42
+Host is up (0.043s latency).
+
+PORT      STATE SERVICE VERSION
+40311/udp open  unknown
+| fingerprint-strings: 
+|   DNSStatusRequest, DNSVersionBindReq, NBTStat, RPCCheck, SIPOptions: 
+|     **** GRID RELAY BEACON **** 
+|     Wareville Power-Grid Relay Frequency 40311
+|     have found the grid relay broadcast!
+|     control channel is locked down.
+|     open the control channel (port 1225),
+|     knock in order: 24, 12, 2026
+|_    **** END TRANSMISSION ****
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port40311-UDP:V=7.95%I=7%D=12/30%Time=6B34ABAD%P=x86_64-pc-linux-gnu%r(
+SF:RPCCheck,105,"\r\n\*\*\*\*\x20GRID\x20RELAY\x20BEACON\x20\*\*\*\*\x20\r
+SF:\nWareville\x20Power-Grid\x20Relay\x20Frequency\x2040311\r\n\r\nYou\x20
+SF:have\x20found\x20the\x20grid\x20relay\x20broadcast!\r\nThe\x20control\x
+SF:20channel\x20is\x20locked\x20down\.\r\n\r\nTo\x20open\x20the\x20control
+SF:\x20channel\x20\(port\x201225\),\r\nknock\x20in\x20order:\x2024,\x2012,
+SF:\x202026\r\n\r\n\*\*\*\*\x20END\x20TRANSMISSION\x20\*\*\*\*\r\n")%r(DNS
+SF:VersionBindReq,105,"\r\n\*\*\*\*\x20GRID\x20RELAY\x20BEACON\x20\*\*\*\*
+SF:\x20\r\nWareville\x20Power-Grid\x20Relay\x20Frequency\x2040311\r\n\r\nY
+SF:ou\x20have\x20found\x20the\x20grid\x20relay\x20broadcast!\r\nThe\x20con
+SF:trol\x20channel\x20is\x20locked\x20down\.\r\n\r\nTo\x20open\x20the\x20c
+SF:ontrol\x20channel\x20\(port\x201225\),\r\nknock\x20in\x20order:\x2024,\
+SF:x2012,\x202026\r\n\r\n\*\*\*\*\x20END\x20TRANSMISSION\x20\*\*\*\*\r\n")
+SF:%r(DNSStatusRequest,105,"\r\n\*\*\*\*\x20GRID\x20RELAY\x20BEACON\x20\*\
+SF:*\*\*\x20\r\nWareville\x20Power-Grid\x20Relay\x20Frequency\x2040311\r\n
+SF:\r\nYou\x20have\x20found\x20the\x20grid\x20relay\x20broadcast!\r\nThe\x
+SF:20control\x20channel\x20is\x20locked\x20down\.\r\n\r\nTo\x20open\x20the
+SF:\x20control\x20channel\x20\(port\x201225\),\r\nknock\x20in\x20order:\x2
+SF:024,\x2012,\x202026\r\n\r\n\*\*\*\*\x20END\x20TRANSMISSION\x20\*\*\*\*\
+SF:r\n")%r(NBTStat,105,"\r\n\*\*\*\*\x20GRID\x20RELAY\x20BEACON\x20\*\*\*\
+SF:*\x20\r\nWareville\x20Power-Grid\x20Relay\x20Frequency\x2040311\r\n\r\n
+SF:You\x20have\x20found\x20the\x20grid\x20relay\x20broadcast!\r\nThe\x20co
+SF:ntrol\x20channel\x20is\x20locked\x20down\.\r\n\r\nTo\x20open\x20the\x20
+SF:control\x20channel\x20\(port\x201225\),\r\nknock\x20in\x20order:\x2024,
+SF:\x2012,\x202026\r\n\r\n\*\*\*\*\x20END\x20TRANSMISSION\x20\*\*\*\*\r\n"
+SF:)%r(SIPOptions,105,"\r\n\*\*\*\*\x20GRID\x20RELAY\x20BEACON\x20\*\*\*\*
+SF:\x20\r\nWareville\x20Power-Grid\x20Relay\x20Frequency\x2040311\r\n\r\nY
+SF:ou\x20have\x20found\x20the\x20grid\x20relay\x20broadcast!\r\nThe\x20con
+SF:trol\x20channel\x20is\x20locked\x20down\.\r\n\r\nTo\x20open\x20the\x20c
+SF:ontrol\x20channel\x20\(port\x201225\),\r\nknock\x20in\x20order:\x2024,\
+SF:x2012,\x202026\r\n\r\n\*\*\*\*\x20END\x20TRANSMISSION\x20\*\*\*\*\r\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 112.88 seconds
+┌─[mayomacam@parrot]─[~]
+└──╼ $nmap -Pn -n -p 24 10.49.180.42 && nmap -Pn -n -p 12 10.49.180.42 && nmap -Pn -n -p 2026 10.49.180.42
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:34 IST
+Nmap scan report for 10.49.180.42
+Host is up (0.037s latency).
+
+PORT   STATE  SERVICE
+24/tcp closed priv-mail
+
+Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:34 IST
+Nmap scan report for 10.49.180.42
+Host is up (0.038s latency).
+
+PORT   STATE  SERVICE
+12/tcp closed unknown
+
+Nmap done: 1 IP address (1 host up) scanned in 0.07 seconds
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:34 IST
+Nmap scan report for 10.49.180.42
+Host is up (0.039s latency).
+
+PORT     STATE  SERVICE
+2026/tcp closed scrabble
+
+Nmap done: 1 IP address (1 host up) scanned in 0.06 seconds
+┌─[mayomacam@parrot]─[~]
+└──╼ $sudo nmap -A -p 1225 10.49.180.42
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-12-30 12:34 IST
+Nmap scan report for 10.49.180.42
+Host is up (0.039s latency).
+
+PORT     STATE SERVICE       VERSION
+1225/tcp open  slinkysearch?
+| fingerprint-strings: 
+|   NULL: 
+|     +--------------------------------------------------+
+|     TECHO'S RELAY UNLOCKED - ACCESS OK *** |
+|     found the way in. |
+|     Techo did not expect anyone left |
+|     town to come knocking. |
+|     Here is your proof of access: |
+|     FLAG: THM{f0und_th3_w4y_1n} |
+|     Next stop: take back the grid. |
+|     keep going, McSkidy |
+|_    +--------------------------------------------------+
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port1225-TCP:V=7.95%I=7%D=12/30%Time=6B34ACEC%P=x86_64-pc-linux-gnu%r(N
+SF:ULL,2B1,"\+--------------------------------------------------\+\n\|\x20
+SF:\x20\x20\x20\*\*\*\x20TECHO'S\x20RELAY\x20UNLOCKED\x20-\x20ACCESS\x20OK
+SF:\x20\*\*\*\x20\x20\x20\x20\|\n\|\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\|\n\|\x20\x20\x20You\x20found\x20the\x20way\x20in\.
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20\x20Techo\x20did\x20not\
+SF:x20expect\x20anyone\x20left\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\|\n\|\x20\x20\x20in\x20town\x20to\x20come\x20knocking\
+SF:.\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\|\n\|\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\|\n\|\x20\x20\x20Here\x20is\x20your\x20proof\x20of\x20acces
+SF:s:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\
+SF:x20\|\n\|\x20\x20\x20FLAG:\x20THM{f0und_th3_w4y_1n}\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+SF:\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2
+SF:0\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20\x20
+SF:Next\x20stop:\x20take\x20back\x20the\x20grid\.\x20\x20\x20\x20\x20\x20\
+SF:x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\|\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20--\x20keep\x20going,\x20McSkidy\x20\x20\x20\x20\x20\x20\x
+SF:20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\|\n\+---------------
+SF:-----------------------------------\+\n");
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Aggressive OS guesses: Android 10 - 12 (Linux 4.14 - 4.19) (96%), Linux 4.15 - 5.19 (96%), Linux 4.15 (96%), Linux 5.4 (96%), Android 9 - 10 (Linux 4.9 - 4.14) (92%), Android 12 (Linux 5.4) (92%), Linux 2.6.32 (92%), Linux 2.6.39 - 3.2 (92%), Linux 3.1 - 3.2 (92%), Linux 3.7 - 4.19 (92%)
+No exact OS matches for host (test conditions non-ideal).
+Network Distance: 3 hops
+
+TRACEROUTE (using port 1225/tcp)
+HOP RTT      ADDRESS
+1   38.90 ms 192.168.128.1
+2   ...
+3   39.19 ms 10.49.180.42
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 17.28 seconds
+┌─[mayomacam@parrot]─[~]
+└──╼ $
+

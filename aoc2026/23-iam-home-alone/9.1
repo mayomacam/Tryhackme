@@ -1,0 +1,56 @@
+$ ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+
+$ aws iam list-users
+
+{
+    "Users": [
+        {
+            "Path": "/",
+            "UserName": "000000000000",
+            "UserId": "AIDA3CMCCQ3F4COCIGSNC",
+            "Arn": "arn:aws:iam::761018877643:user/000000000000",
+            "CreateDate": "2026-07-29T07:16:09+00:00"
+[...]
+
+$ aws iam list-groups-for-user --user-name $ACCOUNT_ID
+
+{
+    "Groups": [
+        {
+            "Path": "/",
+            "GroupName": "LabReadOnly",
+            "GroupId": "AGPA2HP22IRKXUDQ223PY",
+            "Arn": "arn:aws:iam::703290033237:group/LabReadOnly",
+            "CreateDate": "2026-07-03T00:32:51+00:00"
+        }
+    ]
+}
+
+$ aws iam get-policy --policy-arn arn:aws:iam::$ACCOUNT_ID:policy/TempUserPolicy
+
+{
+    "Policy": {
+        "PolicyName": "TempUserPolicy",
+        "PolicyId": "ANPA3CMCCQ3FWOC4CA32Y",
+        "Arn": "arn:aws:iam::761018877643:policy/TempUserPolicy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+[...]
+
+$ aws iam get-policy-version --policy-arn arn:aws:iam::$ACCOUNT_ID:policy/TempUserPolicy --version-id v1
+
+{
+    "PolicyVersion": {
+        "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Action": [
+                        "iam:ListUsers",
+                        "iam:GetUser"
+                    ],
+                    "Resource": "*",
+                    "Effect": "Allow",
+                    "Sid": "IAMEnumerateUsers"
+                },
+[...]

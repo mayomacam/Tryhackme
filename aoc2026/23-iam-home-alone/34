@@ -1,0 +1,31 @@
+$ aws lambda invoke \
+      --function-name PowerPlantUnlock \
+      --payload '{}' \
+      --cli-binary-format raw-in-base64-out \
+      response.json && python3 -m json.tool response.json
+
+[...]
+{
+    "status": "ACCESS DENIED",
+    "message": "Invalid or missing access code. PowerPlant systems remain locked."
+[...]
+
+# Make sure to replace the redacted part with the found password
+$ aws lambda invoke \
+      --function-name PowerPlantUnlock \
+      --payload '{"password":"[REDACTED]"}' \
+      --cli-binary-format raw-in-base64-out \
+      response.json && python3 -m json.tool response.json
+
+[...]
+{
+    "status": "ACCESS GRANTED",
+    "components": [
+        "Reactor Core - UNLOCKED",
+        "Cooling System - UNLOCKED",
+        "Turbine Control - UNLOCKED",
+        "Main Gate - UNLOCKED",
+        "Security Doors - UNLOCKED"
+    ],
+    "flag": "[REDACTED]"
+}
