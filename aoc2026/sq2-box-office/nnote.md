@@ -144,3 +144,50 @@ My initial mistake was treating the ELF as a standalone payload appended to the 
 With that adjustment, I was able to recover the ELF structure successfully.
 
 Clarify the reconstruction logicExplain the offsets step by step
+
+==================
+
+
+next, puzzle solve.
+
+I solved the puzzle and verified the **shortest route — 127 moves**.
+
+Press `R` to reset the game, then enter these keys in order, one line at a time.
+
+```text
+wdwsaaasaawwd
+wwddsddwddsds
+dsaaaaaa
+ddwwddaaaas
+wwaassdaassddw
+ddsdwdddww
+aaaaaswwaassd
+sdddwsaaww
+ddwddd
+sssaaawwaassd
+sdwww
+ddaassdddww
+```
+
+### Controls
+
+| Key | Movement |
+|---|---|
+| W | ↑ Up |
+| A | ← Left |
+| S | ↓ Down |
+| D | → Right |
+| Z | Undo |
+
+### Final crate positions
+
+| Crate | Target tile |
+|---|---|
+| A | D |
+| B | F |
+| C | I |
+| D | J |
+
+**Expected flag:** `BCA BGHCD`
+
+The solution was verified through a simulated board reconstructed from your screenshot.
